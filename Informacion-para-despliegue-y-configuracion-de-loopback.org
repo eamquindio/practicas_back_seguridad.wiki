@@ -1,7 +1,7 @@
 Dependencias que se necesitan instalar para el funcionamiento correcto del api:
 
-Loopback cli = npm install -g loopback-cli
-Automigracion = npm install --save loopback-component-auto-migrate
+* Loopback cli = npm install -g loopback-cli
+* Automigracion = npm install --save loopback-component-auto-migrate
 
 Es necesario tener estas dos instalaciones para el despliegue del api.
 
