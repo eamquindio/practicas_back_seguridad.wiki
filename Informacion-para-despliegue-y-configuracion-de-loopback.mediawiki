@@ -37,7 +37,7 @@ una vez desplegado el servidor, loopback dispone de una pagina para hacer uso de
 2. *Utilizacion y configuracion de la automigracion:*
 * En el archivo */server/component-config.json* esta especificado el componente de automigracion
 
-"loopback-component-auto-migrate": {
+{"loopback-component-auto-migrate": {
     "enabled": true, // *esto es lo que determina si se usa apenas se despliega, cambiar a false, despues del primer despliegue*
     "raiseError": false,
     "migration": "auto-migrate-data",
@@ -47,8 +47,7 @@ una vez desplegado el servidor, loopback dispone de una pagina para hacer uso de
       "AccessToken",
       "Usuario"
     ],
-    "fixtures": "./test/fixtures/"
-  }
+    "fixtures": "./test/fixtures/"}}
 
 /*Nota:*/ ES IMPORTANTE SABER QUE SIEMPRE QUE SE DESPLIEGA LA APLICACION SE USARA LA AUTOMIGRACION, POR ELLO SE DEBE DE REALIZAR SOLO 1 VEZ Y LUEGO CAMBIAR EL "ENABLED" A "FALSE"
 
@@ -56,8 +55,7 @@ una vez desplegado el servidor, loopback dispone de una pagina para hacer uso de
 * El datasource es el archivo que se encarga de la configuracion del api con la persistencia, en este caso se utilizo una mySql, debido a que no pude organizar la redis, si se quiere cambiar manualmente el datasource se encuentra en el siguiente archivo
 */server/datasouce.json*
 
-{
-  "db": { //*esta es la conexion que usa para manejar la informacion en cache, solo durante el despliegue si no se tiene bd*
+{  "db": { //*esta es la conexion que usa para manejar la informacion en cache, solo durante el despliegue si no se tiene bd*
     "name": "db",
     "connector": "memory"
   },
@@ -70,13 +68,11 @@ una vez desplegado el servidor, loopback dispone de una pagina para hacer uso de
     "name": "control_acces",
     "user": "root",
     "connector": "mysql"
-  }
-}
+  }}
 
 Cuando se genera un datasource, para que los modelos puedan persistirse en la base de datos, es necesario hacer una configuracion extra pasa especificar a que modelos se persistira en esa conexion.
 En el archivo */server/model-config.json* se deben de especificar que modelos usaran dicha conexion, cabe resaltar que se pueden usar distintas conexiones.
-{
-  "_meta": {
+{  "_meta": {
     "sources": [
       "loopback/common/models",
       "loopback/server/models",
@@ -116,8 +112,7 @@ En el archivo */server/model-config.json* se deben de especificar que modelos us
   "Usuario": {
     "dataSource": "control_acces",
     "public": true
-  }
-}
+  }}
 
 
 
