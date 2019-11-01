@@ -29,6 +29,6 @@ Es necesario tener estas dos instalaciones para el despliegue del api.
     },
     "cors": false
   },
-  "logoutSessionsOnSensitiveChanges": true
+  "logoutSessionsOnSensitiveChanges": true,
 }
 
